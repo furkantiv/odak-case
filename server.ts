@@ -17,7 +17,7 @@ const rules = auth.rewriter({
   users: 664,       // Authenticated can manage all users (admin panel)
   orders: 660,      // Authenticated can manage all orders
   orderItems: 660,  // Authenticated can manage all order items
-  products: 644     // Everyone can read, authenticated can write
+  products: 664     // Authenticated can read+write, public can read
 });
 
 app.use(cors());

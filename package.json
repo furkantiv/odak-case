@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "cors": "^2.8.5",
+    "devextreme": "^25.1.7",
+    "devextreme-react": "^25.1.7",
     "next": "16.0.6",
     "react": "19.2.0",
     "react-dom": "19.2.0"

@@ -39,7 +39,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="w-full max-w-md p-8 bg-white rounded-lg shadow-md">
         <h1 className="text-2xl font-semibold text-gray-900 text-center mb-6">
-          Admin Panel Login
+          Odak Case Study Login
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">
