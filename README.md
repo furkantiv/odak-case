@@ -123,22 +123,31 @@ odak-case/
 ### Dashboard
 - Stats cards: Users, Products, Orders, Revenue
 - Recent orders table with status badges
+![dashboard](https://github.com/furkantiv/odak-case/blob/168684fe40f6c905104b63401e31c3d52d46b9db/dashboardScreenshot.png)
 
 ### Users Page
 - DataGrid with columns: ID, Full Name, Email, Username, Role, Active, Created
 - Edit and Delete actions
 - Create new user form with validation
+![Users Page](https://github.com/furkantiv/odak-case/blob/168684fe40f6c905104b63401e31c3d52d46b9db/usersScreenshot.png)
 
 ### Products Page
 - DataGrid with product details
 - Image preview on edit page
 - Category and currency dropdowns
+![Products Page](https://github.com/furkantiv/odak-case/blob/168684fe40f6c905104b63401e31c3d52d46b9db/productsScreenshot.png)
 
 ### Orders Page
 - Filter toolbar: Date range, User select
 - Master grid: Orders with inline editing
 - Detail grid: Order items with product lookup
 - Product image modal
+![](https://github.com/furkantiv/odak-case/blob/168684fe40f6c905104b63401e31c3d52d46b9db/orderScreenshot.png)
+
+### Login Screen
+- Basic login screen
+- Error management
+![Login Screen](https://github.com/furkantiv/odak-case/blob/168684fe40f6c905104b63401e31c3d52d46b9db/loginScreenScreenshot.png)
 
 ## Development Notes
 
