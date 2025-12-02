@@ -15,6 +15,7 @@ export default function Header() {
   };
 
   const navItems = [
+    { href: "/", label: "Dashboard", exact: true },
     { href: "/users", label: "Users" },
     { href: "/products", label: "Products" },
     { href: "/orders", label: "Orders" },
@@ -24,21 +25,27 @@ export default function Header() {
     <header className="bg-white shadow-sm border-b">
       <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
         <div className="flex items-center gap-8">
-          <h1 className="text-lg font-semibold text-gray-900">Odak Case Study</h1>
+          <Link href="/" className="flex items-center justify-center">
+            <img src="/odak-logo.png" alt="Odak Logo" width={50} height={50} />
+            <h1 className="text-lg font-semibold text-gray-900">Odak Case Study</h1>
+          </Link>
           <nav className="flex gap-4">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`text-sm font-medium transition-colors ${
-                  pathname === item.href || pathname.startsWith(item.href + "/")
-                    ? "text-blue-600"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const isActive = item.exact
+                ? pathname === item.href
+                : pathname === item.href || pathname.startsWith(item.href + "/");
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-sm font-medium transition-colors ${
+                    isActive ? "text-blue-600" : "text-gray-600 hover:text-gray-900"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
         <div className="flex items-center gap-4">

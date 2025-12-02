@@ -1,27 +1,7 @@
 // Authentication utilities
 
 import { apiFetch, ApiError } from "./api";
-
-export interface User {
-  id: number;
-  email: string;
-  username: string;
-  fullName: string;
-  role: string;
-  department?: string;
-  isActive: boolean;
-  createdAt: string;
-}
-
-export interface LoginResponse {
-  accessToken: string;
-  user: User;
-}
-
-export interface AuthState {
-  accessToken: string | null;
-  user: User | null;
-}
+import { AuthUser, LoginResponse, AuthState } from "./types";
 
 // Login with email and password
 export async function login(email: string, password: string): Promise<LoginResponse> {
@@ -46,6 +26,9 @@ export function logout(): void {
     localStorage.removeItem("user");
   }
 }
+
+// Re-export types for convenience
+export type { AuthUser, LoginResponse, AuthState } from "./types";
 
 // Get current auth state from localStorage
 export function getAuthState(): AuthState {

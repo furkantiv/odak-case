@@ -3,9 +3,9 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { useRouter, useParams } from "next/navigation";
 import dynamic from "next/dynamic";
-import { isAuthenticated } from "../../lib/auth";
 import { apiFetch } from "../../lib/api";
-import Header from "../../components/Header";
+import { ProductFormData } from "../../lib/types";
+import { PageLayout, PageHeader, Card, Loading, ErrorMessage } from "../../components";
 
 const Form = dynamic(
   () => import("devextreme-react/form").then((mod) => mod.default),
@@ -27,24 +27,25 @@ const ButtonItem = dynamic(
   { ssr: false }
 );
 
-interface ProductFormData {
-  id?: number;
-  name: string;
-  sku: string;
-  price: number;
-  currency: string;
-  imageUrl: string;
-  category: string;
-  stock: number;
-  isActive: boolean;
-}
+const categoryOptions = [
+  { value: "electronics", text: "Electronics" },
+  { value: "accessories", text: "Accessories" },
+  { value: "audio", text: "Audio" },
+  { value: "office", text: "Office" },
+  { value: "storage", text: "Storage" },
+];
+
+const currencyOptions = [
+  { value: "TRY", text: "TRY" },
+  { value: "USD", text: "USD" },
+  { value: "EUR", text: "EUR" },
+];
 
 export default function EditProductPage() {
   const router = useRouter();
   const params = useParams();
   const productId = params.id as string;
 
-  const [isReady, setIsReady] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -52,18 +53,8 @@ export default function EditProductPage() {
   const formInstanceRef = useRef<any>(null);
 
   useEffect(() => {
-    if (!isAuthenticated()) {
-      router.replace("/login");
-    } else {
-      setIsReady(true);
-    }
-  }, [router]);
-
-  useEffect(() => {
-    if (isReady && productId) {
-      fetchProduct();
-    }
-  }, [isReady, productId]);
+    fetchProduct();
+  }, [productId]);
 
   const fetchProduct = async () => {
     try {
@@ -106,164 +97,119 @@ export default function EditProductPage() {
     }
   }, [router, productId]);
 
-  const handleCancel = () => {
-    router.push("/products");
-  };
-
-  if (!isReady || isLoading) {
+  if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500">Loading...</p>
-      </div>
+      <PageLayout>
+        <Loading message="Loading product..." />
+      </PageLayout>
     );
   }
 
   if (!formData) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <Header />
-        <main className="max-w-3xl mx-auto px-4 py-6">
-          <div className="bg-red-100 text-red-700 p-4 rounded-md">
-            Product not found
-          </div>
-        </main>
-      </div>
+      <PageLayout>
+        <Card>
+          <ErrorMessage message="Product not found" />
+        </Card>
+      </PageLayout>
     );
   }
 
-  const categoryOptions = [
-    { value: "electronics", text: "Electronics" },
-    { value: "accessories", text: "Accessories" },
-    { value: "audio", text: "Audio" },
-    { value: "office", text: "Office" },
-    { value: "storage", text: "Storage" },
-  ];
-
-  const currencyOptions = [
-    { value: "TRY", text: "TRY" },
-    { value: "USD", text: "USD" },
-    { value: "EUR", text: "EUR" },
-  ];
-
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header />
-      <main className="max-w-3xl mx-auto px-4 py-6">
-        <div className="mb-4">
-          <h2 className="text-xl font-semibold text-gray-900">
-            Edit Product: {formData.name}
-          </h2>
-        </div>
+    <PageLayout>
+      <PageHeader title={`Edit Product: ${formData.name}`} />
 
-        {error && (
-          <div className="mb-4 p-3 text-sm text-red-700 bg-red-100 rounded-md">
-            {error}
+      {error && <ErrorMessage message={error} onRetry={() => setError(null)} />}
+
+      <Card className="max-w-3xl">
+        {/* Image Preview */}
+        {formData.imageUrl && (
+          <div className="mb-6">
+            <img
+              src={formData.imageUrl}
+              alt={formData.name}
+              className="w-full max-w-xs h-auto rounded-md border"
+              onError={(e) => {
+                (e.target as HTMLImageElement).style.display = "none";
+              }}
+            />
           </div>
         )}
 
-        <div className="bg-white rounded-lg shadow p-6">
-          {/* Image Preview */}
-          {formData.imageUrl && (
-            <div className="mb-6">
-              <img
-                src={formData.imageUrl}
-                alt={formData.name}
-                className="w-full max-w-xs h-auto rounded-md border"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = "none";
-                }}
-              />
-            </div>
-          )}
-
-          <Form formData={formData} labelLocation="top" onInitialized={onFormInitialized}>
-            <GroupItem colCount={2}>
-              <SimpleItem
-                dataField="name"
-                label={{ text: "Product Name" }}
-                editorOptions={{ placeholder: "Enter product name" }}
-                validationRules={[{ type: "required", message: "Name is required" }]}
-              />
-              <SimpleItem
-                dataField="sku"
-                label={{ text: "SKU" }}
-                editorOptions={{ placeholder: "Enter SKU" }}
-                validationRules={[{ type: "required", message: "SKU is required" }]}
-              />
-            </GroupItem>
-
-            <GroupItem colCount={3}>
-              <SimpleItem
-                dataField="price"
-                label={{ text: "Price" }}
-                editorType="dxNumberBox"
-                editorOptions={{ min: 0, format: "#,##0.00" }}
-                validationRules={[{ type: "required", message: "Price is required" }]}
-              />
-              <SimpleItem
-                dataField="currency"
-                label={{ text: "Currency" }}
-                editorType="dxSelectBox"
-                editorOptions={{
-                  items: currencyOptions,
-                  valueExpr: "value",
-                  displayExpr: "text",
-                }}
-              />
-              <SimpleItem
-                dataField="stock"
-                label={{ text: "Stock" }}
-                editorType="dxNumberBox"
-                editorOptions={{ min: 0 }}
-              />
-            </GroupItem>
-
-            <GroupItem colCount={2}>
-              <SimpleItem
-                dataField="category"
-                label={{ text: "Category" }}
-                editorType="dxSelectBox"
-                editorOptions={{
-                  items: categoryOptions,
-                  valueExpr: "value",
-                  displayExpr: "text",
-                }}
-              />
-              <SimpleItem
-                dataField="isActive"
-                label={{ text: "Active" }}
-                editorType="dxCheckBox"
-              />
-            </GroupItem>
-
+        <Form formData={formData} labelLocation="top" onInitialized={onFormInitialized}>
+          <GroupItem colCount={2}>
             <SimpleItem
-              dataField="imageUrl"
-              label={{ text: "Image URL" }}
-              editorOptions={{ placeholder: "https://example.com/image.jpg" }}
+              dataField="name"
+              label={{ text: "Product Name" }}
+              editorOptions={{ placeholder: "Enter product name" }}
+              validationRules={[{ type: "required", message: "Name is required" }]}
             />
+            <SimpleItem
+              dataField="sku"
+              label={{ text: "SKU" }}
+              editorOptions={{ placeholder: "Enter SKU" }}
+              validationRules={[{ type: "required", message: "SKU is required" }]}
+            />
+          </GroupItem>
 
-            <GroupItem colCount={2}>
-              <ButtonItem
-                buttonOptions={{
-                  text: isSaving ? "Saving..." : "Save Changes",
-                  type: "success",
-                  useSubmitBehavior: false,
-                  disabled: isSaving,
-                  onClick: handleSubmit,
-                }}
-              />
-              <ButtonItem
-                buttonOptions={{
-                  text: "Cancel",
-                  type: "normal",
-                  onClick: handleCancel,
-                }}
-              />
-            </GroupItem>
-          </Form>
-        </div>
-      </main>
-    </div>
+          <GroupItem colCount={3}>
+            <SimpleItem
+              dataField="price"
+              label={{ text: "Price" }}
+              editorType="dxNumberBox"
+              editorOptions={{ min: 0, format: "#,##0.00" }}
+              validationRules={[{ type: "required", message: "Price is required" }]}
+            />
+            <SimpleItem
+              dataField="currency"
+              label={{ text: "Currency" }}
+              editorType="dxSelectBox"
+              editorOptions={{ items: currencyOptions, valueExpr: "value", displayExpr: "text" }}
+            />
+            <SimpleItem
+              dataField="stock"
+              label={{ text: "Stock" }}
+              editorType="dxNumberBox"
+              editorOptions={{ min: 0 }}
+            />
+          </GroupItem>
+
+          <GroupItem colCount={2}>
+            <SimpleItem
+              dataField="category"
+              label={{ text: "Category" }}
+              editorType="dxSelectBox"
+              editorOptions={{ items: categoryOptions, valueExpr: "value", displayExpr: "text" }}
+            />
+            <SimpleItem dataField="isActive" label={{ text: "Active" }} editorType="dxCheckBox" />
+          </GroupItem>
+
+          <SimpleItem
+            dataField="imageUrl"
+            label={{ text: "Image URL" }}
+            editorOptions={{ placeholder: "https://example.com/image.jpg" }}
+          />
+
+          <GroupItem colCount={2}>
+            <ButtonItem
+              buttonOptions={{
+                text: isSaving ? "Saving..." : "Save Changes",
+                type: "success",
+                useSubmitBehavior: false,
+                disabled: isSaving,
+                onClick: handleSubmit,
+              }}
+            />
+            <ButtonItem
+              buttonOptions={{
+                text: "Cancel",
+                type: "normal",
+                onClick: () => router.push("/products"),
+              }}
+            />
+          </GroupItem>
+        </Form>
+      </Card>
+    </PageLayout>
   );
 }
-

@@ -1,5 +1,7 @@
 // API configuration and utilities
 
+import { DashboardData, Order, Product, User } from "./types";
+
 export const API_BASE_URL = "http://localhost:4000";
 
 export interface ApiError {
@@ -47,3 +49,26 @@ export async function apiFetch<T>(
   return JSON.parse(text) as T;
 }
 
+export async function fetchDashboardData(): Promise<DashboardData> {
+  try {
+    const [usersData, productsData, ordersData] = await Promise.all([
+      apiFetch<User[]>("/users"),
+      apiFetch<Product[]>("/products"),
+      apiFetch<Order[]>("/orders"),
+    ]);
+
+    return {
+      totalUsers: usersData.length,
+      activeUsers: usersData.filter((u) => u.isActive).length,
+      totalProducts: productsData.length,
+      totalOrders: ordersData.length,
+      pendingOrders: ordersData.filter((o) => o.status === "Pending").length,
+      totalRevenue: ordersData.reduce((sum, o) => sum + o.totalAmount, 0),
+      orders: ordersData,
+      users: usersData,
+    };
+  } catch (error) {
+    console.error("Failed to fetch dashboard data:", error);
+    throw new Error("Failed to fetch dashboard data");
+  }
+}

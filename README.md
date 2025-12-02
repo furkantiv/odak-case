@@ -1,40 +1,176 @@
-# Demo Store Backend
+# Odak Case Study - Admin Panel
 
-This is a simple backend mock (using `db.json`) for a demo e-commerce store.  
-The project includes example data for users, products, and orders.
+A full-stack(kind of) admin panel built with **Next.js 16 (App Router)**, **DevExtreme React Components**, and **json-server + json-server-auth** for the backend.
 
-## Usage
+## Features
 
-1. Install [json-server](https://github.com/typicode/json-server) globally if you don't have it:
+- **Dashboard**: Overview with stats and recent orders
+- **User Management**: List, create, edit, delete users with DevExtreme DataGrid and Form
+- **Product Management**: List, create, edit, delete products with image preview
+- **Order Management**: Master-detail grids with filters, inline editing, and product image modal
+- **Authentication**: JWT-based login with protected routes
 
-   ```
-   npm install -g json-server
-   ```
+## Tech Stack
 
-2. Start the server:
+### Frontend
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- DevExtreme React Components (DataGrid, Form, DateBox, SelectBox)
+- Tailwind CSS
 
-   ```
-   json-server --watch db.json --port 4000
-   ```
+### Backend
+- json-server (REST API)
+- json-server-auth (JWT authentication)
+- CORS enabled
 
-3. The API will be available at `http://localhost:4000`.
+## Getting Started
 
-## Endpoints
+### Prerequisites
+- Node.js 18+
+- npm or yarn
 
-- `/users`
-- `/products`
-- `/orders`
-- `/orderItems`
+### Installation
 
-You can perform CRUD operations on these endpoints.
+```bash
+# Clone the repository
+git clone <repo-url>
+cd odak-case
 
-## Example Users
+# Install dependencies
+npm install
+```
 
-- **admin@example.com** / password: admin123
-- **manager@example.com** / password: manager123
-- **sales@example.com** / password: sales123
-- **customer@example.com** / password: customer123
+### Running the Application
 
-*(Passwords are hashed.)*
+You need to run **two servers** simultaneously:
 
----
+#### 1. Start the API Server (Port 4000)
+
+```bash
+npm run api
+```
+
+This starts the json-server with authentication at `http://localhost:4000`
+
+#### 2. Start the Next.js Dev Server (Port 3000)
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+## Test Credentials
+
+| Email | Password | Role |
+|-------|----------|------|
+| `admin@example.com` | `123456` | Admin |
+| `manager@example.com` | `123456` | Manager |
+| `sales@example.com` | `123456` | Sales |
+| `customer@example.com` | `123456` | Customer |
+
+## API Endpoints
+
+| Endpoint | Method | Auth | Description |
+|----------|--------|------|-------------|
+| `/login` | POST | No | Login with email/password |
+| `/register` | POST | No | Register new user |
+| `/users` | GET/POST/PUT/DELETE | Yes | User management |
+| `/products` | GET | No | List products (public) |
+| `/products` | POST/PUT/DELETE | Yes | Product management |
+| `/orders` | GET/POST/PUT/DELETE | Yes | Order management |
+| `/orderItems` | GET/POST/PUT/DELETE | Yes | Order item management |
+
+## Project Structure
+
+```
+odak-case/
+├── app/
+│   ├── components/          # Shared components
+│   │   ├── Header.tsx       # Navigation header
+│   │   ├── ErrorBoundary.tsx
+│   │   └── ErrorMessage.tsx
+│   ├── lib/                 # Utilities
+│   │   ├── api.ts           # API client
+│   │   ├── auth.ts          # Auth utilities
+│   │   └── types.ts         # TypeScript types
+│   ├── login/               # Login page
+│   ├── users/               # User management
+│   │   ├── page.tsx         # User list
+│   │   ├── new/page.tsx     # Create user
+│   │   └── [id]/page.tsx    # Edit user
+│   ├── products/            # Product management
+│   │   ├── page.tsx         # Product list
+│   │   ├── new/page.tsx     # Create product
+│   │   └── [id]/page.tsx    # Edit product
+│   ├── orders/              # Order management
+│   │   └── page.tsx         # Orders with master-detail
+│   ├── layout.tsx           # Root layout
+│   ├── page.tsx             # Dashboard
+│   └── globals.css          # Global styles
+├── public/
+│   └── odak-logo.png        # Logo
+├── db.json                  # Database file
+├── server.ts                # API server
+├── tsconfig.json            # TypeScript config
+├── tsconfig.server.json     # Server TypeScript config
+└── package.json
+```
+
+## Screenshots
+
+### Dashboard
+- Stats cards: Users, Products, Orders, Revenue
+- Recent orders table with status badges
+
+### Users Page
+- DataGrid with columns: ID, Full Name, Email, Username, Role, Active, Created
+- Edit and Delete actions
+- Create new user form with validation
+
+### Products Page
+- DataGrid with product details
+- Image preview on edit page
+- Category and currency dropdowns
+
+### Orders Page
+- Filter toolbar: Date range, User select
+- Master grid: Orders with inline editing
+- Detail grid: Order items with product lookup
+- Product image modal
+
+## Development Notes
+
+### DevExtreme Components
+Components are dynamically imported to avoid SSR issues:
+```tsx
+const DataGrid = dynamic(
+  () => import("devextreme-react/data-grid").then((mod) => mod.default),
+  { ssr: false }
+);
+```
+
+### Authentication
+- JWT token stored in localStorage
+- `Authorization: Bearer <token>` header sent with authenticated requests
+- Protected routes redirect to `/login` if not authenticated
+
+### Database
+- `db.json` is the persistent database file
+- Changes made through the API are saved automatically
+- Passwords are bcrypt hashed by json-server-auth
+
+## Scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start Next.js dev server |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run api` | Start json-server API |
+| `npm run lint` | Run ESLint |
+
+## License
+
+MIT

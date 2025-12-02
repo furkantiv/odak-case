@@ -4,6 +4,7 @@ import { useState, useEffect, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { login, isAuthenticated } from "../lib/auth";
 import { ApiError } from "../lib/api";
+import Link from "next/link";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -38,9 +39,9 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="w-full max-w-md p-8 bg-white rounded-lg shadow-md">
-        <h1 className="text-2xl font-semibold text-gray-900 text-center mb-6">
-          Odak Case Study Login
-        </h1>
+        <div className="flex items-center justify-center mb-6">
+          <h1 className="text-2xl font-semibold text-gray-900 text-center mb-6">Odak Case Study Login</h1>
+        </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
