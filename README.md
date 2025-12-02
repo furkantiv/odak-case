@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Demo Store Backend
 
-## Getting Started
+This is a simple backend mock (using `db.json`) for a demo e-commerce store.  
+The project includes example data for users, products, and orders.
 
-First, run the development server:
+## Usage
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install [json-server](https://github.com/typicode/json-server) globally if you don't have it:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```
+   npm install -g json-server
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. Start the server:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```
+   json-server --watch db.json --port 4000
+   ```
 
-## Learn More
+3. The API will be available at `http://localhost:4000`.
 
-To learn more about Next.js, take a look at the following resources:
+## Endpoints
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/users`
+- `/products`
+- `/orders`
+- `/orderItems`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+You can perform CRUD operations on these endpoints.
 
-## Deploy on Vercel
+## Example Users
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **admin@example.com** / password: admin123
+- **manager@example.com** / password: manager123
+- **sales@example.com** / password: sales123
+- **customer@example.com** / password: customer123
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*(Passwords are hashed.)*
+
+---
