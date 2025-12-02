@@ -93,9 +93,9 @@ export default function NewProductPage() {
 
       {error && <ErrorMessage message={error} onRetry={() => setError(null)} />}
 
-      <Card className="max-w-3xl">
+      <Card className="max-w-3xl w-full">
         <Form formData={formData} labelLocation="top" onInitialized={onFormInitialized}>
-          <GroupItem colCount={2}>
+          <GroupItem colCount={2} colCountByScreen={{ xs: 1, sm: 2 }}>
             <SimpleItem
               dataField="name"
               label={{ text: "Product Name" }}
@@ -110,7 +110,7 @@ export default function NewProductPage() {
             />
           </GroupItem>
 
-          <GroupItem colCount={3}>
+          <GroupItem colCount={3} colCountByScreen={{ xs: 1, sm: 2, md: 3 }}>
             <SimpleItem
               dataField="price"
               label={{ text: "Price" }}
@@ -132,7 +132,7 @@ export default function NewProductPage() {
             />
           </GroupItem>
 
-          <GroupItem colCount={2}>
+          <GroupItem colCount={2} colCountByScreen={{ xs: 1, sm: 2 }}>
             <SimpleItem
               dataField="category"
               label={{ text: "Category" }}
@@ -148,7 +148,7 @@ export default function NewProductPage() {
             editorOptions={{ placeholder: "https://example.com/image.jpg" }}
           />
 
-          <GroupItem colCount={2}>
+          <GroupItem colCount={2} colCountByScreen={{ xs: 1, sm: 2 }}>
             <ButtonItem
               buttonOptions={{
                 text: isSaving ? "Saving..." : "Create Product",

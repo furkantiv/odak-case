@@ -85,9 +85,9 @@ export default function NewUserPage() {
 
       {error && <ErrorMessage message={error} onRetry={() => setError(null)} />}
 
-      <Card className="max-w-3xl">
+      <Card className="max-w-3xl w-full">
         <Form formData={formData} labelLocation="top" onInitialized={onFormInitialized}>
-          <GroupItem colCount={2}>
+          <GroupItem colCount={2} colCountByScreen={{ xs: 1, sm: 2 }}>
             <SimpleItem
               dataField="fullName"
               label={{ text: "Full Name" }}
@@ -102,7 +102,7 @@ export default function NewUserPage() {
             />
           </GroupItem>
 
-          <GroupItem colCount={2}>
+          <GroupItem colCount={2} colCountByScreen={{ xs: 1, sm: 2 }}>
             <SimpleItem
               dataField="email"
               label={{ text: "Email" }}
@@ -124,7 +124,7 @@ export default function NewUserPage() {
             />
           </GroupItem>
 
-          <GroupItem colCount={2}>
+          <GroupItem colCount={2} colCountByScreen={{ xs: 1, sm: 2 }}>
             <SimpleItem
               dataField="role"
               label={{ text: "Role" }}
@@ -140,7 +140,7 @@ export default function NewUserPage() {
 
           <SimpleItem dataField="isActive" label={{ text: "Active" }} editorType="dxCheckBox" />
 
-          <GroupItem colCount={2}>
+          <GroupItem colCount={2} colCountByScreen={{ xs: 1, sm: 2 }}>
             <ButtonItem
               buttonOptions={{
                 text: isSaving ? "Saving..." : "Create User",

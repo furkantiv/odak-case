@@ -82,14 +82,16 @@ export default function UsersPage() {
         {isLoading ? (
           <Loading message="Loading users..." />
         ) : (
-          <DataGrid
-            dataSource={users}
-            keyExpr="id"
-            showBorders={true}
-            rowAlternationEnabled={true}
-            columnAutoWidth={true}
-            onRowRemoved={handleDelete}
-          >
+          <div className="overflow-x-auto">
+            <DataGrid
+              dataSource={users}
+              keyExpr="id"
+              showBorders={true}
+              rowAlternationEnabled={true}
+              columnAutoWidth={true}
+              onRowRemoved={handleDelete}
+              columnMinWidth={100}
+            >
             <Editing mode="row" allowDeleting={true} useIcons={true} />
             <Column dataField="id" caption="ID" width={60} allowEditing={false} />
             <Column dataField="fullName" caption="Full Name" />
@@ -102,7 +104,8 @@ export default function UsersPage() {
               <DxButton text="Edit" icon="edit" hint="Edit user" onClick={handleEdit} />
               <DxButton name="delete" />
             </Column>
-          </DataGrid>
+            </DataGrid>
+          </div>
         )}
       </Card>
     </PageLayout>

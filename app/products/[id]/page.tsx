@@ -121,10 +121,10 @@ export default function EditProductPage() {
 
       {error && <ErrorMessage message={error} onRetry={() => setError(null)} />}
 
-      <Card className="max-w-3xl">
+      <Card className="max-w-3xl w-full">
         {/* Image Preview */}
         {formData.imageUrl && (
-          <div className="mb-6">
+          <div className="mb-4 sm:mb-6">
             <img
               src={formData.imageUrl}
               alt={formData.name}
@@ -137,7 +137,7 @@ export default function EditProductPage() {
         )}
 
         <Form formData={formData} labelLocation="top" onInitialized={onFormInitialized}>
-          <GroupItem colCount={2}>
+          <GroupItem colCount={2} colCountByScreen={{ xs: 1, sm: 2 }}>
             <SimpleItem
               dataField="name"
               label={{ text: "Product Name" }}
@@ -152,7 +152,7 @@ export default function EditProductPage() {
             />
           </GroupItem>
 
-          <GroupItem colCount={3}>
+          <GroupItem colCount={3} colCountByScreen={{ xs: 1, sm: 2, md: 3 }}>
             <SimpleItem
               dataField="price"
               label={{ text: "Price" }}
@@ -174,7 +174,7 @@ export default function EditProductPage() {
             />
           </GroupItem>
 
-          <GroupItem colCount={2}>
+          <GroupItem colCount={2} colCountByScreen={{ xs: 1, sm: 2 }}>
             <SimpleItem
               dataField="category"
               label={{ text: "Category" }}
@@ -190,7 +190,7 @@ export default function EditProductPage() {
             editorOptions={{ placeholder: "https://example.com/image.jpg" }}
           />
 
-          <GroupItem colCount={2}>
+          <GroupItem colCount={2} colCountByScreen={{ xs: 1, sm: 2 }}>
             <ButtonItem
               buttonOptions={{
                 text: isSaving ? "Saving..." : "Save Changes",

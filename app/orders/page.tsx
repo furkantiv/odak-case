@@ -209,46 +209,71 @@ export default function OrdersPage() {
         <>
           <FilterBar onClear={clearFilters}>
             <FilterField label="Start Date">
-              <DateBox value={startDate} onValueChanged={(e) => setStartDate(e.value)} placeholder="Select start date" showClearButton width={180} />
+              <DateBox value={startDate} onValueChanged={(e) => setStartDate(e.value)} placeholder="Select start date" showClearButton width="100%" className="max-w-full" />
             </FilterField>
             <FilterField label="End Date">
-              <DateBox value={endDate} onValueChanged={(e) => setEndDate(e.value)} placeholder="Select end date" showClearButton width={180} />
+              <DateBox value={endDate} onValueChanged={(e) => setEndDate(e.value)} placeholder="Select end date" showClearButton width="100%" className="max-w-full" />
             </FilterField>
             <FilterField label="User">
-              <SelectBox dataSource={users} valueExpr="id" displayExpr="fullName" value={selectedUserId} onValueChanged={(e) => setSelectedUserId(e.value)} placeholder="All Users" showClearButton width={200} />
+              <SelectBox dataSource={users} valueExpr="id" displayExpr="fullName" value={selectedUserId} onValueChanged={(e) => setSelectedUserId(e.value)} placeholder="All Users" showClearButton width="100%" className="max-w-full" />
             </FilterField>
           </FilterBar>
 
           <Card title="Orders" className="mb-4" noPadding>
-            <DataGrid dataSource={filteredOrders} keyExpr="id" showBorders rowAlternationEnabled columnAutoWidth selection={{ mode: "single" }} onSelectionChanged={handleOrderSelection} onSaved={handleOrderSaved} onRowRemoved={handleOrderDeleted}>
-              <Editing mode="row" allowAdding allowUpdating allowDeleting useIcons />
-              <Column dataField="id" caption="ID" width={60} allowEditing={false} />
-              <Column dataField="userId" caption="User" width={150}><Lookup dataSource={users} valueExpr="id" displayExpr="fullName" /></Column>
-              <Column dataField="orderDate" caption="Order Date" dataType="datetime" format="yyyy-MM-dd HH:mm" width={160} />
-              <Column dataField="status" caption="Status" width={120}><Lookup dataSource={STATUS_OPTIONS} /></Column>
-              <Column dataField="totalAmount" caption="Total" dataType="number" format="#,##0.00" width={120} allowEditing={false} />
-              <Column dataField="note" caption="Note" />
-            </DataGrid>
+            <div className="overflow-x-auto">
+              <DataGrid 
+                dataSource={filteredOrders} 
+                keyExpr="id" 
+                showBorders 
+                rowAlternationEnabled 
+                columnAutoWidth 
+                selection={{ mode: "single" }} 
+                onSelectionChanged={handleOrderSelection} 
+                onSaved={handleOrderSaved} 
+                onRowRemoved={handleOrderDeleted}
+                columnMinWidth={100}
+              >
+                <Editing mode="row" allowAdding allowUpdating allowDeleting useIcons />
+                <Column dataField="id" caption="ID" width={60} allowEditing={false} />
+                <Column dataField="userId" caption="User" width={150}><Lookup dataSource={users} valueExpr="id" displayExpr="fullName" /></Column>
+                <Column dataField="orderDate" caption="Order Date" dataType="datetime" format="yyyy-MM-dd HH:mm" width={160} />
+                <Column dataField="status" caption="Status" width={120}><Lookup dataSource={STATUS_OPTIONS} /></Column>
+                <Column dataField="totalAmount" caption="Total" dataType="number" format="#,##0.00" width={120} allowEditing={false} />
+                <Column dataField="note" caption="Note" />
+              </DataGrid>
+            </div>
           </Card>
 
           {selectedOrder && (
             <Card title={`Order Items - Order #${selectedOrder.id}`} noPadding>
-              <DataGrid dataSource={orderItems} keyExpr="id" showBorders rowAlternationEnabled columnAutoWidth onSaved={handleOrderItemSaved} onRowRemoved={handleOrderItemDeleted} onEditorPreparing={handleEditorPreparing}>
-                <Editing mode="row" allowAdding allowUpdating allowDeleting useIcons />
-                <Column dataField="id" caption="ID" width={60} allowEditing={false} />
-                <Column dataField="productId" caption="Product"><Lookup dataSource={products} valueExpr="id" displayExpr="name" /></Column>
-                <Column dataField="quantity" caption="Qty" dataType="number" width={80} />
-                <Column dataField="unitPrice" caption="Unit Price" dataType="number" format="#,##0.00" width={120} />
-                <Column dataField="discountPercent" caption="Discount %" dataType="number" format="#,##0.00" width={120} editorOptions={{ showSpinButtons: true, min: -100, max: 100, step: 5 }} />
-                <Column dataField="lineTotal" caption="Line Total" dataType="number" format="#,##0.00" width={120} allowEditing={false} />
-                <Column type="buttons" width={140} caption="Actions">
-                  <DxButton name="edit" />
-                  <DxButton name="delete" />
-                  <DxButton name="save" />
-                  <DxButton name="cancel" />
-                  <DxButton text="View" icon="image" hint="View product image" onClick={handleViewImage} />
-                </Column>
-              </DataGrid>
+              <div className="overflow-x-auto">
+                <DataGrid 
+                  dataSource={orderItems} 
+                  keyExpr="id" 
+                  showBorders 
+                  rowAlternationEnabled 
+                  columnAutoWidth 
+                  onSaved={handleOrderItemSaved} 
+                  onRowRemoved={handleOrderItemDeleted} 
+                  onEditorPreparing={handleEditorPreparing}
+                  columnMinWidth={100}
+                >
+                  <Editing mode="row" allowAdding allowUpdating allowDeleting useIcons />
+                  <Column dataField="id" caption="ID" width={60} allowEditing={false} />
+                  <Column dataField="productId" caption="Product"><Lookup dataSource={products} valueExpr="id" displayExpr="name" /></Column>
+                  <Column dataField="quantity" caption="Qty" dataType="number" width={80} />
+                  <Column dataField="unitPrice" caption="Unit Price" dataType="number" format="#,##0.00" width={120} />
+                  <Column dataField="discountPercent" caption="Discount %" dataType="number" format="#,##0.00" width={120} editorOptions={{ showSpinButtons: true, min: -100, max: 100, step: 5 }} />
+                  <Column dataField="lineTotal" caption="Line Total" dataType="number" format="#,##0.00" width={120} allowEditing={false} />
+                  <Column type="buttons" width={140} caption="Actions">
+                    <DxButton name="edit" />
+                    <DxButton name="delete" />
+                    <DxButton name="save" />
+                    <DxButton name="cancel" />
+                    <DxButton text="View" icon="image" hint="View product image" onClick={handleViewImage} />
+                  </Column>
+                </DataGrid>
+              </div>
             </Card>
           )}
         </>

@@ -37,10 +37,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="w-full max-w-md p-8 bg-white rounded-lg shadow-md">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-8">
+      <div className="w-full max-w-md p-6 sm:p-8 bg-white rounded-lg shadow-md">
         <div className="flex items-center justify-center mb-6">
-          <h1 className="text-2xl font-semibold text-gray-900 text-center mb-6">Odak Case Study Login</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900 text-center">Odak Case Study Login</h1>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

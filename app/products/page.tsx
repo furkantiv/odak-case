@@ -82,14 +82,16 @@ export default function ProductsPage() {
         {isLoading ? (
           <Loading message="Loading products..." />
         ) : (
-          <DataGrid
-            dataSource={products}
-            keyExpr="id"
-            showBorders={true}
-            rowAlternationEnabled={true}
-            columnAutoWidth={true}
-            onRowRemoved={handleDelete}
-          >
+          <div className="overflow-x-auto">
+            <DataGrid
+              dataSource={products}
+              keyExpr="id"
+              showBorders={true}
+              rowAlternationEnabled={true}
+              columnAutoWidth={true}
+              onRowRemoved={handleDelete}
+              columnMinWidth={100}
+            >
             <Editing mode="row" allowDeleting={true} useIcons={true} />
             <Column dataField="id" caption="ID" width={60} allowEditing={false} />
             <Column dataField="name" caption="Name" />
@@ -103,7 +105,8 @@ export default function ProductsPage() {
               <DxButton text="Edit" icon="edit" hint="Edit product" onClick={handleEdit} />
               <DxButton name="delete" />
             </Column>
-          </DataGrid>
+            </DataGrid>
+          </div>
         )}
       </Card>
     </PageLayout>

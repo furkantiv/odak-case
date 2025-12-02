@@ -24,3 +24,52 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Mobile optimizations for DevExtreme components */
+@media (max-width: 640px) {
+  .dx-form-group-content {
+    flex-direction: column !important;
+  }
+  
+  .dx-form-layout-manager .dx-layout-manager .dx-layout-manager-one-col .dx-field-item {
+    width: 100% !important;
+  }
+  
+  .dx-form-layout-manager .dx-layout-manager .dx-field-item-content {
+    width: 100% !important;
+  }
+  
+  /* Make DataGrid scrollable on mobile */
+  .dx-datagrid {
+    min-width: 100% !important;
+  }
+  
+  .dx-datagrid-rowsview {
+    overflow-x: auto !important;
+  }
+  
+  /* Optimize DateBox and SelectBox on mobile */
+  .dx-datebox,
+  .dx-selectbox {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  /* Ensure filter fields are full width on mobile */
+  .dx-datebox-wrapper,
+  .dx-selectbox-wrapper {
+    width: 100% !important;
+  }
+  
+  /* Touch-friendly buttons on mobile */
+  button,
+  .dx-button {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+  
+  /* Better spacing for mobile cards */
+  .dx-card {
+    margin-bottom: 1rem;
+  }
+}
